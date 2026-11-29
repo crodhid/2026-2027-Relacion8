@@ -9,7 +9,7 @@ $usuario=getenv("MYSQL_USER");
 inicioCabecera("APLICACION PRIMER TRIMESTRE");
 cabecera();
 finCabecera();
-inicioCuerpo("2DAW APLICACION");
+inicioCuerpo("2DAW APLICACION", null, $acceso);
 cuerpo();  //llamo a la vista
 finCuerpo();
 // **********************************************************
@@ -23,17 +23,6 @@ function cuerpo()
 {
 ?>
     <br><br>
-    <a href="./aplicacion/relacion1/index.php">Relacion 1</a>
-    <br>
-    <a href="./aplicacion/relacion2/index.php">Relacion 2</a>
-    <br>
-    <a href="./aplicacion/relacion3/index.php">Relacion 3</a>
-    <br>
-    <a href="./aplicacion/relacion4/index.php">Relacion 4</a>
-    <br>
-    <a href="./aplicacion/relacion5/index.php">Relacion 5</a>
-    <br>
-    <a href="./aplicacion/relacion7/index.php">Relacion 7</a>
-
+    <h1>Inicio</h1>
 <?php
 }
