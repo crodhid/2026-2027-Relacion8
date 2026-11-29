@@ -9,7 +9,7 @@ $usuario=getenv("MYSQL_USER");
 inicioCabecera("APLICACION PRIMER TRIMESTRE");
 cabecera();
 finCabecera();
-inicioCuerpo("2DAW APLICACION");
+inicioCuerpo("2DAW APLICACION", null, $acceso);
 cuerpo();  //llamo a la vista
 finCuerpo();
 // **********************************************************

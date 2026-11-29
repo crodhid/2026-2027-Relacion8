@@ -1,11 +1,11 @@
 <?php
 
-function paginaError($mensaje)
+function paginaError($mensaje, ?Acceso $acceso = null)
 {
     header("HTTP/1.0 404 $mensaje");
     inicioCabecera("PRACTICA");
     finCabecera();
-    inicioCuerpo("ERROR");
+    inicioCuerpo("ERROR", null, $acceso);
     echo "<br />\n";
     echo $mensaje;
     echo "<br />\n";
@@ -25,8 +25,7 @@ function inicioCabecera($titulo)
     <head>
         <meta charset="utf-8">
 
-        <!-- Always force latest IE rendering engine (even in intranet) & Chrome Frame
-        Remove this if you use the .htaccess -->
+
         <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
 
         <title><?php echo $titulo ?></title>
@@ -35,7 +34,7 @@ function inicioCabecera($titulo)
 
         <meta name="viewport" content="width=device-width; initial-scale=1.0">
 
-        <!-- Replace favicon.ico & apple-touch-icon.png in the root of your domain and delete these references -->
+
         <link rel="shortcut icon" href="/favicon.ico">
         <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
@@ -51,39 +50,48 @@ function finCabecera()
 }
 
 /**
- * La interrogacion hace que si esta vacio no me salga el style
+ * La interrogacion hace que si esta vacio no me salga el style.
+ * Recibe el objeto Acceso por parámetro (sin variables globales).
  */
-function inicioCuerpo(string $cabecera, ?array $ubicacion = null)
+function inicioCuerpo(string $cabecera, ?array $ubicacion = null, ?Acceso $acceso = null)
 {
-    global $acceso;
-
+    // sin Acceso se trata como "no hay usuario"
+    $hayUsuario = $acceso !== null && $acceso->hayUsuario();
 ?>
 
     <body>
         <div id="documento">
 
             <header>
-                <span id="logo"> <a href="/"><img src="../../imagenes/logo.png" alt=""></a></span>
+                <span id="logo"> <a href="/"><img src="/imagenes/logo.png" alt=""></a></span>
                 <h1 id="titulo"><?php echo $cabecera; ?></h1>
             </header>
-
+            <!-- Si hay usuario, msotramos su nombre y cerrar sesión, si no lo hay mostramos para iniciar sesión -->
             <div id="barraLogin">
-
+                <?php if ($hayUsuario) { ?>
+                    Usuario: <?php echo htmlspecialchars($acceso->getNombre()); ?>
+                    | <a href="/aplicacion/acceso/loggout.php">Cerrar sesión</a>
+                <?php } else { ?>
+                    <a href="/aplicacion/acceso/login.php">Iniciar sesión</a>
+                <?php } ?>
             </div>
+
             <div id="menuPrincipal">
                 <ul>
                     <li><a href="/index.php">Inicio</a></li>
-                    <li><a href="/aplicacion/personalizar/index.php">Index personalizar</a></li>
-                    <li><a href="/aplicacion/personalizar/personalizar.php">Personalizar</a></li>
-                    <li><a href="/aplicacion/texto/verTextos.php">Textos Guardados</a></li>
+                    <?php if ($hayUsuario) { ?>
+                        <li><a href="/aplicacion/personalizar/index.php">Index personalizar</a></li>
+                        <?php if ($acceso->puedePermiso(1)) { ?>
+                            <li><a href="/aplicacion/personalizar/personalizar.php">Personalizar</a></li>
+                        <?php } ?>
+                        <li><a href="/aplicacion/texto/verTextos.php">Textos Guardados</a></li>
+                    <?php } ?>
                 </ul>
             </div>
 
             <div id="barraUbicacion">
                 <ul>
-                    <!--  -->
                     <?php
-
                     if ($ubicacion !== null) {
                         mostrarBarraUbicacion($ubicacion);
                     }
@@ -93,8 +101,8 @@ function inicioCuerpo(string $cabecera, ?array $ubicacion = null)
 
             <div>
             <?php
-
         }
+
         function finCuerpo()
         {
             ?>
@@ -112,7 +120,6 @@ function inicioCuerpo(string $cabecera, ?array $ubicacion = null)
 
     </html>
 <?php
-
         }
 
         function mostrarBarraUbicacion(array $ubicacion)

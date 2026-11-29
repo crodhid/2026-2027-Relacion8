@@ -1,5 +1,6 @@
 <?php
 include_once(dirname(__FILE__) . "/../../cabecera.php");
+exigirLogin($acceso);
 
 mb_internal_encoding("UTF-8");
 
@@ -45,7 +46,7 @@ if (isset($_POST["limpiar"])) {
 inicioCabecera("APLICACION PRIMER TRIMESTRE");
 cabecera($fondoCss, $textoCss);
 finCabecera();
-inicioCuerpo("TEXTOS GUARDADOS", $ubicacion);
+inicioCuerpo("TEXTOS GUARDADOS", $ubicacion, $acceso);
 cuerpo($textosGuardados);
 finCuerpo();
 
@@ -82,7 +83,7 @@ function pintarTextArea(array $textosGuardados): string
 ?>
     <textarea rows="10" cols="60" readonly><?php
         foreach ($textosGuardados as $registro) {
-            echo $registro->getFechaYHora() . " - " . $registro->getCadena() . "\n";
+            echo htmlspecialchars($registro->getFechaYHora() . " - " . $registro->getCadena()) . "\n";
         }
     ?></textarea>
 <?php

@@ -30,6 +30,10 @@ session_start();
 include(RUTABASE . "/aplicacion/plantilla/plantilla.php");
 include(RUTABASE . "/scripts/librerias/Validacion.php");
 
+//ACL y control de acceso, disponibles en todas las páginas
+$acl = new ACLArray();
+$acceso = new Acceso();
+
 //creo mis constantes de colores
 const COLORESFONDO = [
     "rojo" => "red",
@@ -61,4 +65,26 @@ function colorActual(): array
     if (!is_string($texto) || !array_key_exists($texto, COLORESTEXTO)) $texto = "negro";
 
     return [$fondo, $texto];
+}
+
+/**
+ * Si no hay usuario validado, redirige al login y corta el script
+ */
+function exigirLogin(Acceso $acceso): void
+{
+    if (!$acceso->hayUsuario()) {
+        header("Location: /aplicacion/acceso/login.php");
+        exit;
+    }
+}
+
+/**
+ * Si el usuario no tiene el permiso indicado, muestra la página de error y corta el script
+ */
+function exigirPermiso(Acceso $acceso, int $numero): void
+{
+    if (!$acceso->puedePermiso($numero)) {
+        paginaError("No tienes permiso para acceder a esta pagina", $acceso);
+        exit;
+    }
 }

@@ -1,13 +1,14 @@
 <?php
 include_once(dirname(__FILE__) . "/../../cabecera.php");
+exigirLogin($acceso);
+exigirPermiso($acceso, 1);
 
 mb_internal_encoding("UTF-8");
 
 // ---- Controlador ----
-
 $ubicacion = [
-    "pagina principal" => "../../../index.php",
-    "personalizar" => "./personalizar.php"
+    "pagina principal" => "/index.php",
+    "personalizar" => "/aplicacion/personalizar/personalizar.php"
 ];
 
 // Procesar el formulario (antes de cualquier salida HTML, por las cookies)
@@ -35,7 +36,7 @@ $textoCss = COLORESTEXTO[$textoSel];
 inicioCabecera("APLICACION PRIMER TRIMESTRE");
 cabecera($fondoCss, $textoCss);
 finCabecera();
-inicioCuerpo("PERSONALIZAR", $ubicacion);
+inicioCuerpo("PERSONALIZAR", $ubicacion, $acceso);
 cuerpo(COLORESFONDO, COLORESTEXTO, $fondoSel, $textoSel);
 finCuerpo();
 

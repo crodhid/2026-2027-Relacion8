@@ -7,34 +7,11 @@
  */
 abstract class ACLBase
 {
-
-/**
- * Defino mi array de roles y de usuarios
- *
- * @var array
- */
-    private array $_roles = [
-        1 => [
-            "nombre"   => "normales",
-            "permisos" => [1 => true, 2 => false, 3 => false, /* ... hasta 10 */],
-        ],
-        2 => [
-            "nombre"   => "administradores",
-            "permisos" => [1 => true, 2 => true, 3 => false, /* ... */],
-        ],
-    ];
-
-    private array $_usuarios = [
-        1 => [
-            "nombre"     => "Alumno",
-            "nick"       => "alumno",
-            "contrasena" => "<hash bcrypt>",
-            "codRole"    => 1,
-            "borrado"    => false,
-        ],
-        // profesor y tú (administradores)
-    ];
-
+    // Sobrecarga dinámica de propiedades deshabilitada
+    public function __set(string $nombre, mixed $valor): void
+    {
+        throw new Error("No se puede crear la propiedad '$nombre' en " . static::class);
+    }
 
     /**
      * Añade un role a nuesta ACL
@@ -156,7 +133,7 @@ abstract class ACLBase
      * Devuelve si un usuario está borrado
      *
      * @param integer $codUsuario Usuario a buscar.
-     * @return boolean true si el usuario existe y no está borrado.
+     * @return boolean true si el usuario existe y está borrado.
      * False en otro caso
      */
     abstract function getBorrado(int $codUsuario): bool;

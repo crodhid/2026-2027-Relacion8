@@ -1,12 +1,13 @@
 <?php
 include_once(dirname(__FILE__) . "/../../cabecera.php");
+exigirLogin($acceso);
 
 mb_internal_encoding("UTF-8");
 
 // ---- Controlador ----
 $ubicacion = [
-    "pagina principal" => "../../../index.php",
-    "personalizar" => "./index.php"
+    "pagina principal" => "/index.php",
+    "personalizar" => "/aplicacion/personalizar/index.php"
 ];
 
 // Contador de visitas (cookie). Antes de cualquier salida HTML.
@@ -20,13 +21,11 @@ setcookie("visitas", (string) $visitas, time() + 60 * 60 * 24 * 365, "/");
 $fondoCss = COLORESFONDO[$fondoSel];
 $textoCss = COLORESTEXTO[$textoSel];
 
-
-
 // ---- Dibujar la plantilla ----
 inicioCabecera("APLICACION PRIMER TRIMESTRE");
 cabecera($fondoCss, $textoCss);
 finCabecera();
-inicioCuerpo("PERSONALIZAR", $ubicacion);
+inicioCuerpo("PERSONALIZAR", $ubicacion, $acceso);
 cuerpo($visitas);
 finCuerpo();
 

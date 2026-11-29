@@ -41,9 +41,7 @@
                                       $this->getCodRole("normales"));
             $this->anadirUsuario("Es usuario profesor","profesor","profe",
                                       $this->getCodRole("administradores"));
-            $this->anadirUsuario("Vicente Tejero","vicente","profesor",
-                                      $this->getCodRole("administradores"));
-            $this->anadirUsuario("Cristian Rodríguez","cristian","profe",
+            $this->anadirUsuario("Cristian Rodríguez","cristian","cristian",
                                       $this->getCodRole("administradores"));
 
         }
