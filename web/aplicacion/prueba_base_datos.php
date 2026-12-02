@@ -26,13 +26,44 @@ if (!$bd || $bd->connect_errno) {
 // Establezco el juego de caracteres
 $bd->set_charset("utf8");
 
+//generar la consulta para una tabla
+$sentSelect = "*";
+$sentFrom = " personas";
+$sentWhere = "";
+$sentOrder = "nombre";
+
+
+if (isset($_POST["f"])) {
+    //Si no tiene nada le meto una cadena vacia
+    $nombre = $_POST["nombre"]??"";
+    if ($nombre) {
+        $nombre = mb_strtoupper($nombre);
+        $sentWhere = "upper(nombre) regexp '.*$nombre.*'";
+    }
+}
+
+//Relleno la sentencia
+$sentencia = "SELECT $sentSelect".
+            "       from $sentFrom";
+
+if ($sentWhere) {
+    $sentencia .= " where $sentWhere";
+}
+
+if ($sentOrder) {
+    $sentencia .= " order by $sentOrder";
+}
+
 // Hacemos la consulta
-$consulta = mysqli_query($bd, "SELECT * FROM personas");
+$consulta = mysqli_query($bd, $sentencia);
 
 $filas = [];
 while ($fila = mysqli_fetch_assoc($consulta)) {
-    $fila["enlace"] = "<a href=\"abrir.php?id={$fila["id_persona"]}\">" .
+    $fila["enlace"] = "<a href=\"prueba_base_datos_abrir.php?id={$fila["id_persona"]}\">" .
                       "<img src=\"/imagenes/24x24/ver.png\" alt=\"Ver\">" .
+                      "</a>".
+                      "<a href=\"prueba_base_datos_modificar.php?id={$fila["id_persona"]}\">" .
+                      "<img src=\"/imagenes/24x24/modificar.png\" alt=\"Ver\">" .
                       "</a>";
     $filas[] = $fila;
 }
@@ -53,6 +84,12 @@ function cuerpo(array $f)
 ?>
 
     <br><br>
+
+    Criterios de filtrado <br>
+    <form action="" method="post">
+        nombre: <input type="text" name="nombre"><br>
+        <input type="submit" value="Filtrar" name="f">
+    </form>
     <table>
         <thead>
             <tr>
