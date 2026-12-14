@@ -85,6 +85,9 @@ function inicioCuerpo(string $cabecera, ?array $ubicacion = null, ?Acceso $acces
                             <li><a href="/aplicacion/personalizar/personalizar.php">Personalizar</a></li>
                         <?php } ?>
                         <li><a href="/aplicacion/texto/verTextos.php">Textos Guardados</a></li>
+                        <?php if ($acceso->puedePermiso(2)) { ?>
+                            <li><a href="/aplicacion/usuarios/index.php">Usuarios</a></li>
+                        <?php } ?>
                     <?php } ?>
                 </ul>
             </div>

@@ -30,6 +30,10 @@ session_start();
 include(RUTABASE . "/aplicacion/plantilla/plantilla.php");
 include(RUTABASE . "/scripts/librerias/Validacion.php");
 
+//creo mi clase de acceso de base de datos para acceder
+include_once(RUTABASE . "/aplicacion/config/acceso_bd.php");
+$bd = mysqli_connect($servidor, $usuario, $contrasenia, $baseDatos);
+
 //ACL y control de acceso, disponibles en todas las páginas
 $acl = new ACLArray();
 $acceso = new Acceso();
