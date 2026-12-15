@@ -1,0 +1,6 @@
+
+Nick        Contraseña   Role              
+alumno      alum         normales         
+consulta    consulta     consultores       
+profesor    profe        administradores   
+cristian    cristian     administradores   

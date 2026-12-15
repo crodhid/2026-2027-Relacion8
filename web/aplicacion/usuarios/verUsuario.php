@@ -5,7 +5,7 @@ include_once(dirname(__FILE__) . "/../../cabecera.php");
 exigirLogin($acceso);
 exigirPermiso($acceso, 2);
 
-include_once(dirname(__FILE__) . "/funcionesUsuarios.php");
+include_once(dirname(__FILE__) . "/funcionesUsuario.php");
 
 mb_internal_encoding("UTF-8");
 
@@ -37,6 +37,7 @@ $fondoCss = COLORESFONDO[$fondoSel];
 $textoCss = COLORESTEXTO[$textoSel];
 
 $valores = valoresDeUsuario($usuario);
+completarRole($valores, $acl);   // role que tiene en la ACL
 
 // Los enlaces a modificar y borrar solo se ofrecen con el permiso 3
 // (y borrar solo si el usuario no está ya borrado)
@@ -47,7 +48,7 @@ $puedeBorrar = $puedeEditar && !$valores["borrado"];
 inicioCabecera("APLICACION PRIMER TRIMESTRE");
 cabecera($fondoCss, $textoCss);
 finCabecera();
-inicioCuerpo("VER USUARIO", $ubicacion, $acceso);
+inicioCuerpo("DATOS DE USUARIO", $ubicacion, $acceso);
 cuerpo($valores, $cod, $puedeEditar, $puedeBorrar);
 finCuerpo();
 
@@ -65,11 +66,11 @@ function cuerpo(array $valores, int $cod, bool $puedeEditar, bool $puedeBorrar)
 
     echo "<p class=\"enlaces\">";
     if ($puedeEditar) {
-        echo "<span class=\"boton\"><a href=\"/aplicacion/usuarios/modificarUsuario.php?cod_usuario=$cod\">Modificar</a></span>";
+        echo "<span class=\"boton\"><a href=\"/aplicacion/usuarios/modificarUsuario.php?cod_usuario=$cod\"><img src=\"/imagenes/24x24/modificar.png\" alt=\"\"> Modificar Usuario</a></span>";
     }
     if ($puedeBorrar) {
-        echo "<span class=\"boton\"><a href=\"/aplicacion/usuarios/borrarUsuario.php?cod_usuario=$cod\">Borrar</a></span>";
+        echo "<span class=\"boton\"><a href=\"/aplicacion/usuarios/borrarUsuario.php?cod_usuario=$cod\"><img src=\"/imagenes/24x24/borrar.png\" alt=\"\"> Borrar Usuario</a></span>";
     }
-    echo "<span class=\"boton\"><a href=\"/aplicacion/usuarios/index.php\">Volver al listado</a></span>";
+    echo "<span class=\"boton\"><a href=\"/aplicacion/usuarios/index.php\">Volver a usuarios</a></span>";
     echo "</p>";
 }

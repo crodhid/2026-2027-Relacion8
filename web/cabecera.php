@@ -35,7 +35,13 @@ include_once(RUTABASE . "/aplicacion/config/acceso_bd.php");
 $bd = mysqli_connect($servidor, $usuario, $contrasenia, $baseDatos);
 
 //ACL y control de acceso, disponibles en todas las páginas
-$acl = new ACLArray();
+$acl = new ACLBD($servidor, $usuario, $contrasenia, $baseDatos);
+
+// Primera vez (ACL vacía): se crean los roles y usuarios por defecto
+include_once(RUTABASE . "/aplicacion/config/datos_iniciales.php");
+if (count($acl->dameUsuarios()) === 0) {
+    crearDatosIniciales($acl, $bd);
+}
 $acceso = new Acceso();
 
 //creo mis constantes de colores

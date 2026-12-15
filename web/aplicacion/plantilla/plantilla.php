@@ -69,10 +69,10 @@ function inicioCuerpo(string $cabecera, ?array $ubicacion = null, ?Acceso $acces
             <!-- Si hay usuario, msotramos su nombre y cerrar sesión, si no lo hay mostramos para iniciar sesión -->
             <div id="barraLogin">
                 <?php if ($hayUsuario) { ?>
-                    Usuario: <?php echo htmlspecialchars($acceso->getNombre()); ?>
-                    | <a href="/aplicacion/acceso/loggout.php">Cerrar sesión</a>
+                    Conectado como <?php echo htmlspecialchars($acceso->getNombre()); ?>
+                    <a href="/aplicacion/acceso/loggout.php">Cerrar sesión</a>
                 <?php } else { ?>
-                    <a href="/aplicacion/acceso/login.php">Iniciar sesión</a>
+                    Sin usuario <a href="/aplicacion/acceso/login.php">Iniciar sesión</a>
                 <?php } ?>
             </div>
 

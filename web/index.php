@@ -23,7 +23,6 @@ function cuerpo()
 {
 ?>
     <br><br>
-    <h1>Inicio</h1>
-    <a href="./aplicacion/prueba_base_datos.php">Enlace Base Datos DEBUG</a>
+    Inicio de la aplicación.<br>
 <?php
 }
